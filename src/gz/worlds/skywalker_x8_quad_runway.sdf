@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="runway">
+    <plugin filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system"
+      name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+    <plugin filename="gz-sim-imu-system"
+      name="gz::sim::systems::Imu">
+
+    </plugin>
+
+    <scene>
+      <ambient>1.0 1.0 1.0</ambient>
+      <background>0.8 0.8 0.8</background>
+      <sky></sky>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 30 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.8 0.8 0.8 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <include>
+      <pose degrees="true">-29 545 0 0 0 363</pose>
+      <uri>model://runway</uri>
+    </include>
+
+    <!-- SkyWalker X8 model -->
+    <include>
+      <pose degrees="true">0 0 0.2 0 0 90</pose>
+      <uri>file:///home/pnuav/robotaircraft_23th_pnuav/src/gz/models/skywalker_x8_quad/model.sdf</uri>
+    </include>
+    
+    <include>
+      <uri>file:///home/pnuav/robotaircraft_23th_pnuav/src/gz/models/basket/model.sdf</uri>
+        <name>basket</name>
+        <pose degrees="true">0 2 0 0 0 0</pose>
+    </include>
+    
+    <model name="VMarker">
+      <static>true</static>
+      <link name="link">
+        <pose>0 0 -0.0499 0 0 0</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.7 2.7 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <pbr>
+              <metal>
+                <albedo_map>materials/textures/VMarker.jpg</albedo_map>
+                <roughness>0.6</roughness>
+                <metalness>0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <model name="DropOff">
+      <static>true</static>
+      <link name="link">
+        <pose>0 5 -0.0499 0 0 0</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.7 2.7 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <pbr>
+              <metal>
+                <albedo_map>materials/textures/CrossMarker.png</albedo_map>
+                <roughness>0.6</roughness>
+                <metalness>0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

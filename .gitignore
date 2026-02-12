@@ -1,0 +1,22 @@
+# ROS2 build artifacts
+build/
+install/
+log/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+
+# YOLO dataset (exclude)
+src/datasets/
+
+# flight logs / rosbag (if any)
+**/*.bag
+**/*.db3
+
+# videos (if any)
+**/*.mp4
+
+# Windows junk
+Thumbs.db
+.DS_Store
